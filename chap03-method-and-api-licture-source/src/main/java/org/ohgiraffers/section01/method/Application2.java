@@ -1,8 +1,8 @@
 package org.ohgiraffers.section01.method;
 
-public class Aplication2 {
+public class Application2 {
     public static void main(String[] args) {
-        Aplication2 aplication2 = new Aplication2();
+        Application2 aplication2 = new Application2();
         System.out.println("main() 호출");
         aplication2.methodA();
         System.out.println("main() 종료");

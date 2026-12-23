@@ -5,7 +5,7 @@ public class Application3 {
         Application3 application3 = new Application3();
         // 전달 인자의 타입은 반드시 호출하려는 메서드의 매개변수 타입과 같아야 함
         application3.printAge(10);
-        application3.printAge(40);
+        application3.printAge(20);
 
         application3.introduce("정명근", 24, '남');
     }
