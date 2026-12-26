@@ -18,7 +18,7 @@ public class Question {
          * */
 
         Scanner sc = new Scanner(System.in);
-        System.out.print("정수 를 입력하세요 : ");
+       /* System.out.print("정수 를 입력하세요 : ");
         int n = sc.nextInt();
 
         if(n < 1 || n > 10){
@@ -29,7 +29,7 @@ public class Question {
         }
         else System.out.println("홀수다");
 
-        /* Q2. BMI(신체질량지수)를 계산하고, 계산된 값에 따라
+        *//* Q2. BMI(신체질량지수)를 계산하고, 계산된 값에 따라
          * 저체중(20 미만)인 경우 "당신은 저체중입니다.",
          * 정상체중(20 이상 25 미만)인 경우 "당신은 정상체중입니다.",
          * 과체중(25 이상 30 미만)인 경우 "당신은 과체중입니다.",
@@ -43,7 +43,7 @@ public class Question {
          *
          * -- 출력 예시 --
          * 당신은 정상체중입니다.
-         * */
+         * *//*
         double height = 0.0;
         double weight = 0.0;
         double BMI = 0.0;
@@ -67,7 +67,7 @@ public class Question {
         else {
             System.out.println("당신은 저체중 입니다");
         }
-
+*/
 
 
         /* Q3. 문자열을 입력 받아서 문자열의 각 인덱스별로 한 글자씩 출력하세요.
@@ -82,6 +82,14 @@ public class Question {
          * 3 : l
          * 4 : e
          * */
+        String sh = "";
+        System.out.print("문자열을 입력하세요 : ");
+        sh = sc.nextLine();
+        for (int i = 0; i < sh.length(); i++) {
+            System.out.println(i + ":" + sh.charAt(i));
+        }
+
+
 
 
     }

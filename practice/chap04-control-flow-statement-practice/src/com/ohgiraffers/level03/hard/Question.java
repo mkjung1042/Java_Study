@@ -1,5 +1,7 @@
 package com.ohgiraffers.level03.hard;
 
+import java.util.Scanner;
+
 public class Question {
 
     public static void main(String[] args) {
@@ -20,6 +22,32 @@ public class Question {
          * 4 + 3 = 7
          * */
 
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("첫 번째 정수 : ");
+        int n1 = sc.nextInt();
+
+        System.out.print("두 번째 정수 : ");
+        int n2 = sc.nextInt();
+
+        System.out.print("연산 기호를 입력하세요 : ");
+        char op = sc.next().charAt(0);
+        int result = 0;
+
+        switch (op){
+            case '+' : result = n1 + n2; break;
+            case '-' : result = n1 - n2; break;
+            case '*' : result = n1 * n2; break;
+            case '/' : result = n1 / n2; break;
+            case '%' : result = n1 % n2; break;
+            default:
+                System.out.println("입력하신 연산은 없습니다. 프로그램을 종료합니다.");
+                return;
+
+        }
+        System.out.println(n1 + " " + op + " " + n2 + " = " + result);
+
+
         /* Q2. 과일 이름("사과", "바나나", "복숭아", "키위") 중 한 가지를 문자열로 입력하면
          * 해당하는 가격에 맞게 상품명과 가격이 출력되게 하세요.
          * 단, 목록에 없는 과일을 입력 시 "준비된 상품이 없습니다." 출력 후 프로그램 종료.
@@ -30,8 +58,26 @@ public class Question {
          * -- 출력 예시 --
          * 바나나의 가격은 3000원 입니다.
          * */
+        System.out.println("\"사과\", \"바나나\", \"복숭아\", \"키위\"");
+        System.out.print("과일 이름을 입력하세요 : ");
+        String fname = sc.nextLine();
+        int price =0;
 
-        /* Q3. 1부터 100 사이의 난수를 발생시키고, 정수를 입력 받아 난수를 맞추는 프로그램을 작성하세요.
+        switch (fname){
+            case "사과" : price = 3000; break;
+            case "바나나" : price = 5000; break;
+            case "복숭아" : price = 3400; break;
+            case "키위" : price = 2000; break;
+            default:
+                System.out.println("준비된 상품이 없습니다.");
+                return;
+        }
+        System.out.println(fname + "의 가격은 " + price + "원 입니다.");
+
+
+
+
+       /*  Q3. 1부터 100 사이의 난수를 발생시키고, 정수를 입력 받아 난수를 맞추는 프로그램을 작성하세요.
          * 입력한 정수보다 난수가 크면 "입력하신 정수보다 큽니다." 출력,
          * 입력한 정수보다 난수가 작으면 "입력하신 정수보다 작습니다." 출력.
          * 정답을 맞추는 경우 "정답입니다. X회 만에 정답을 맞추셨습니다."를 출력하고 프로그램 종료.
@@ -42,6 +88,24 @@ public class Question {
          * -- 출력 예시 --
          * 정답입니다. 3회 만에 정답을 맞추셨습니다.
          * */
+        int tryCount = 0;
+        int cnum = 0;
+        int randnum = (int) (Math.random() * 100) + 1;
+
+        while (true) {
+            System.out.print("정수를 입력하세요 : ");
+            cnum = sc.nextInt();
+            tryCount++;
+            if (randnum == cnum) {
+                System.out.printf("정답입니다. %d회 만에 정답을 맞추셨습니다.%n", tryCount);
+                break;
+            } else if (randnum < cnum) {
+                System.out.println("입력하신 정수보다 작습니다.");
+            } else {
+                System.out.println("입력하신 정수보다 큽니다.");
+            }
+        }
+
 
 
 
@@ -56,5 +120,25 @@ public class Question {
          * -- 출력 예시 --
          * 포함된 갯수 : 2개
          * */
+        System.out.print("문자열 입력 : ");
+        String sch = sc.nextLine();
+        System.out.print("문자 입력 : ");
+        char target = sc.next().charAt(0);
+
+        int count = 0;
+        for (int i = 0; i < sch.length() ; i++) {
+            char ch = sch.charAt(i);
+            if(!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))){
+                System.out.println("영문자가 아닌 문자가 포함되어 있습니다.");
+                return;
+            }
+
+            if(ch == target){
+                count++;
+            }
+        }
+
+        System.out.println("포함된 갯수 : " + count + "개");
+
     }
 }

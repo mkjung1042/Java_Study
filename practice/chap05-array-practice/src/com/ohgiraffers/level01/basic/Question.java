@@ -1,8 +1,11 @@
 package com.ohgiraffers.level01.basic;
 
+import java.util.Scanner;
+
 public class Question {
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
         /* Q1. 5개의 정수를 입력받아 배열에 저장한 후, 저장된 값을 순서대로 출력하세요.
          *
@@ -12,6 +15,20 @@ public class Question {
          * -- 출력 예시 --
          * 저장된 값: 1 2 3 4 5
          * */
+        int[] arr1 = new int[5];
+        System.out.print("정수 5개를 입력하세요: ");
+        for (int i = 0; i < arr1.length; i++) {
+            arr1[i] = sc.nextInt();
+        }
+        System.out.print("저장된 값 = ");
+        for (int i = 0; i < arr1.length; i++) {
+            System.out.print(arr1[i] + " ");
+        }
+
+        System.out.println();
+
+
+
 
         /* Q2. 5개의 정수를 입력받아 배열에 저장한 후, 저장된 값을 거꾸로 출력하세요.
          *
@@ -21,6 +38,18 @@ public class Question {
          * -- 출력 예시 --
          * 저장된 값 (거꾸로): 5 4 3 2 1
          * */
+
+        int[] arr2 = new int[5];
+        System.out.print("정수 5개를 입력하세요: ");
+        for (int i = 0; i < arr2.length; i++) {
+            arr2[i] = sc.nextInt();
+        }
+        System.out.print("저장된 값 = ");
+        for (int i = arr2.length - 1; i >= 0; i--) {
+            System.out.print(arr2[i] + " ");
+        }
+
+        System.out.println();
 
         /* Q3. 배열을 "선언과 동시에 초기화" 하는 방식과 "선언만 하고 자동 기본값으로 두는" 방식을
          *  비교하는 문제입니다.
@@ -39,5 +68,26 @@ public class Question {
          * empty(int) : 0 0 0
          * names(String) : null null null
          * */
+        int[] nums = {10, 20, 30, 40, 50};
+        System.out.print("nums : ");
+        for (int i = 0;  i<nums.length;  i++) {
+            System.out.print(nums[i] + " ");
+        }
+
+        System.out.println();
+
+        int[] empty = new int[3];
+        System.out.print("empty : ");
+        for (int i = 0;  i<empty.length;  i++) {
+            System.out.print(empty[i] + " ");
+        }
+
+        System.out.println();
+
+        String[] names = new String[3];
+        System.out.print("names ");
+        for (int i = 0;  i<names.length;  i++) {
+            System.out.print(names[i] + " ");
+        }
     }
 }
