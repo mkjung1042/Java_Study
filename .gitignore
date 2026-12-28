@@ -1,2 +1,9 @@
+/*
+!/.gitignore
+!/01_java/
+!/homework/
+/homework/*
+!/homework/practice/
 .idea/
-practice_local/
+out/
+*.log
